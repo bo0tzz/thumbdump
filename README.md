@@ -4,12 +4,6 @@ Last-resort recovery tool for Immich instances where the original uploaded files
 
 **This tool is read-only with respect to your Immich server.** It never writes anything back.
 
-## Build
-
-```sh
-docker build -t thumbdump .
-```
-
 ## Run
 
 Create an empty directory on your host, then mount it to `/output`:
@@ -19,7 +13,7 @@ mkdir recovery
 
 docker run --rm -it \
   -v $(pwd)/recovery:/output \
-  thumbdump \
+  ghcr.io/bo0tzz/thumbdump \
   --server https://immich.example.com \
   --api-key YOUR_API_KEY
 ```
@@ -31,7 +25,7 @@ To run non-interactively:
 ```sh
 docker run --rm \
   -v $(pwd)/recovery:/output \
-  thumbdump \
+  ghcr.io/bo0tzz/thumbdump \
   --server https://immich.example.com \
   --api-key YOUR_API_KEY \
   --preview-size preview \
@@ -46,7 +40,7 @@ Repeat `--api-key` once per user, or supply a keys file:
 docker run --rm \
   -v $(pwd)/recovery:/output \
   -v $(pwd)/keys.txt:/keys.txt:ro \
-  thumbdump \
+  ghcr.io/bo0tzz/thumbdump \
   --server https://immich.example.com \
   --keys-file /keys.txt \
   --all-libraries
@@ -68,7 +62,6 @@ def456...
 | `--server <url>` | required | Immich server URL |
 | `--api-key <key>` | required* | API key; repeatable for multiple users |
 | `--keys-file <path>` | — | File with one API key per line |
-| `--output <dir>` | `/output` | **Must be an empty directory** |
 | `--preview-size preview\|thumbnail` | interactive | Skip quality prompt |
 | `--all-libraries` | false | Skip library selection prompt |
 | `--concurrency <n>` | `5` | Parallel downloads per user |
